@@ -1,0 +1,7 @@
+# Ignorando arquivos compilados do Java
+
+*.class
+bin/
+out/
+.idea/
+.settings/

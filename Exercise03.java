@@ -1,4 +1,5 @@
 public class Exercise03 {
+    
     public static void main(String[] args) {
         
         Funcionario carlos = new Funcionario("Carlos", 3000.0, 1);

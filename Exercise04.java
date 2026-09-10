@@ -1,3 +1,42 @@
+public class Exercise04 {
+
+    public static void main(String[] args) {
+        
+        Funcionario[] funcionarios = {
+
+            new Funcionario("João Silva", 3000),
+            new Vendedor("Carlos Souza", 2000, 8000),
+            new Vendedor("Marina Lima", 2000, 15000),
+            new Gerente ("Ana Paula", 5000, 8),
+            new Gerente ("Roberto Dias", 5000, 3)
+
+        };
+
+        double totalFolha = 0;
+        double maiorSalario = 0;
+        String funcionarioMaiorSalario = "";
+
+        for (Funcionario funcao : funcionarios) {
+
+            funcao.exibirContracheque();
+
+            double salarioAtual = funcao.calcularSalario();
+
+            totalFolha += salarioAtual;
+
+            if (salarioAtual > maiorSalario) {
+
+                maiorSalario = salarioAtual;
+                funcionarioMaiorSalario = funcao.nome;
+            }
+        }
+
+        System.out.println("-----------------------------------");
+        System.out.printf("Total da folha de pagamento: R$ %.2f%n", totalFolha);
+        System.out.printf("Maior salário: %s (R$ %.2f)%n", funcionarioMaiorSalario, maiorSalario);
+    }
+}
+
 class Funcionario {
 
     protected String nome;
@@ -72,45 +111,5 @@ class Gerente extends Funcionario {
         }
 
         return salarioBase + bonus + adicional;
-    }
-}
-
-
-public class Exercise04 {
-
-    public static void main(String[] args) {
-        
-        Funcionario[] funcionarios = {
-
-            new Funcionario("João Silva", 3000),
-            new Vendedor("Carlos Souza", 2000, 8000),
-            new Vendedor("Marina Lima", 2000, 15000),
-            new Gerente ("Ana Paula", 5000, 8),
-            new Gerente ("Roberto Dias", 5000, 3)
-
-        };
-
-        double totalFolha = 0;
-        double maiorSalario = 0;
-        String funcionarioMaiorSalario = "";
-
-        for (Funcionario funcao : funcionarios) {
-
-            funcao.exibirContracheque();
-
-            double salarioAtual = funcao.calcularSalario();
-
-            totalFolha += salarioAtual;
-
-            if (salarioAtual > maiorSalario) {
-
-                maiorSalario = salarioAtual;
-                funcionarioMaiorSalario = funcao.nome;
-            }
-        }
-
-        System.out.println("-----------------------------------");
-        System.out.printf("Total da folha de pagamento: R$ %.2f%n", totalFolha);
-        System.out.printf("Maior salário: %s (R$ %.2f)%n", funcionarioMaiorSalario, maiorSalario);
     }
 }
